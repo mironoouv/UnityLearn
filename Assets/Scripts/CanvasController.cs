@@ -10,10 +10,15 @@ public class CanvasController : MonoBehaviour
     [SerializeField] private GameObject prefab;
     [SerializeField] private GameObject owner;
 
+    [Header("Координаты")]
+    [SerializeField] private float startX;
+    [SerializeField] private float startY;
+
+
     void InitCells()
     {
-        float x = 0;
-        float y = 0;
+        float x = startX;
+        float y = startY;
 
         int size = (int)prefab.transform.localScale.x;
 
@@ -26,7 +31,7 @@ public class CanvasController : MonoBehaviour
                 y -= size;
             }
 
-            y = 0;
+            y = startY;
             x += size;
         }
     }
