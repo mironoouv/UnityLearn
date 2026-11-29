@@ -14,7 +14,6 @@ public class CanvasController : MonoBehaviour
     [SerializeField] private float startX;
     [SerializeField] private float startY;
 
-
     void InitCells()
     {
         float x = startX;

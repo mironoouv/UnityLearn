@@ -36,6 +36,4 @@ public class MoveController : MonoBehaviour
         transform.position = ray.GetPoint(distanceFromCamera);
     }
 
-
-
 }
