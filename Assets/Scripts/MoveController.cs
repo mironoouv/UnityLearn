@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class MoveController : MonoBehaviour
 {
-
     [Header("Настройки")]
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float distanceFromCamera = 1f;
