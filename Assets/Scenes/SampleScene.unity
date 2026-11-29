@@ -135,14 +135,14 @@ GameObject:
   - component: {fileID: 51023566}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!212 &51023561
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -199,6 +199,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!4 &51023562
 Transform:
   m_ObjectHideFlags: 0
@@ -287,18 +288,18 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.12, y: 0.01}
-      - {x: -0.04, y: 0.14999999}
-      - {x: -0.099999994, y: 0.14999999}
-      - {x: -0.12, y: 0.13}
-      - {x: -0.12, y: -0.13}
-      - {x: -0.099999994, y: -0.14999999}
-      - {x: -0.049999997, y: -0.14999999}
-      - {x: -0.02, y: -0.12}
-      - {x: 0.012873888, y: -0.09257531}
-      - {x: 0.11, y: -0.099999994}
-      - {x: 0.12752712, y: -0.060840726}
-      - {x: 0.12881124, y: -0.05797176}
+    - - {x: -0.068003066, y: 0.13127047}
+      - {x: -0.07809285, y: 0.13418902}
+      - {x: -0.09455618, y: 0.13185401}
+      - {x: -0.100039355, y: 0.124556184}
+      - {x: -0.10185396, y: 0.11134118}
+      - {x: -0.09637079, y: 0.10404329}
+      - {x: -0.08992104, y: 0.10041414}
+      - {x: -0.081696294, y: 0.09775139}
+      - {x: -0.07328558, y: 0.10189909}
+      - {x: -0.065071955, y: 0.10450652}
+      - {x: -0.06250012, y: 0.11507821}
+      - {x: -0.05919206, y: 0.11875029}
   m_UseDelaunayMesh: 1
 --- !u!114 &51023565
 MonoBehaviour:
@@ -312,6 +313,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed2fb677694be5b46b593f500e9522f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveController
+  mainCamera: {fileID: 0}
+  distanceFromCamera: 1
 --- !u!114 &51023566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -338,10 +341,14 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
+    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 51023565}
         m_TargetAssemblyTypeName: MoveController, Assembly-CSharp
-        m_MethodName: OnMove
+        m_MethodName: OnLook
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -351,10 +358,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
-    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls: []
     m_ActionId: 6b444451-8a00-4d00-a97e-f47457f736a8
     m_ActionName: 'Player/Look[/Mouse/delta]'
   - m_PersistentCalls:
@@ -748,15 +751,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ComponentVersion: 2
+  m_ComponentVersion: 4
   m_LightType: 4
   m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 4222664073999024327
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 00000000i
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -771,6 +778,9 @@ MonoBehaviour:
   m_ShadowSoftnessFalloffIntensity: 0.5
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
   m_LocalBounds:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
@@ -788,6 +798,19 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4222664073999024327
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 4
+        m_SelectedSource:
+          rid: -2
+        m_Provider2DCache:
+          rid: -2
 --- !u!4 &619394802
 Transform:
   m_ObjectHideFlags: 0
@@ -1000,6 +1023,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
