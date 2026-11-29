@@ -129,10 +129,11 @@ GameObject:
   m_Component:
   - component: {fileID: 51023562}
   - component: {fileID: 51023561}
-  - component: {fileID: 51023565}
   - component: {fileID: 51023564}
   - component: {fileID: 51023563}
   - component: {fileID: 51023566}
+  - component: {fileID: 51023565}
+  - component: {fileID: 51023567}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -433,6 +434,19 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 519420031}
+--- !u!114 &51023567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 51023560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 005902d2da4a20249a902b648a2ac5a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintController
+  spriteRenderer: {fileID: 0}
 --- !u!1 &240403998
 GameObject:
   m_ObjectHideFlags: 0
@@ -1015,15 +1029,15 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 519420031}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_UseReflectionProbes: 0
+  m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 1
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
